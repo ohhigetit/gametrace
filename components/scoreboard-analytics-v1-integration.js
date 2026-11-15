@@ -27,7 +27,12 @@ function overview(rows){
  const games=rows.length;
  const wins=rows.filter(({g})=>g.finalScore&&g.finalScore.team>g.finalScore.opponent).length;
  const losses=rows.filter(({g})=>g.finalScore&&g.finalScore.team<g.finalScore.opponent).length;
- const t=rows.reduce((sum,{t})=>{for(const k of ['pts','reb','ast','stl','fgm','fga','m3','a3','mft','aft'])sum[k]+=(t[k]||0);return sum},{pts:0,reb:0,ast:0,stl:0,fgm:0,fga:0,m3:0,a3:0,mft:0,aft:0});
+ const totals={pts:0,reb:0,ast:0,stl:0,fgm:0,fga:0,m2:0,a2:0,m3:0,a3:0,mft:0,aft:0};
+ const statKeys=Object.keys(totals);
+ const t=rows.reduce((sum,{t})=>{
+  for(const key of statKeys)sum[key]+=t[key]||0;
+  return sum;
+ },totals);
  const wrap=mk('div','gtpo-v71-wrap');
  let average=true;
  const body=mk('div','gtpo-v71-body');
@@ -73,7 +78,7 @@ function overview(rows){
   const col=make('div','gtpo-v71-column');
   col.append(make('span','gtpo-v71-kicker','Shooting efficiency'));
   const list=make('div','gtpo-v71-shooting');
-  for(const [name,m,n] of [['FG',t.fgm,t.fga],['3PT',t.m3,t.a3],['FT',t.mft,t.aft]]){
+  for(const [name,m,n] of [['FG',t.fgm,t.fga],['2PT',t.m2,t.a2],['3PT',t.m3,t.a3],['FT',t.mft,t.aft]]){
    const percent=pct(m,n),item=make('div','gtpo-v71-shot'),head=make('div','gtpo-v71-shot-head');
    head.append(make('span','gtpo-v71-shot-name',name),make('strong','gtpo-v71-shot-value',percent===null?'—':percent+'%'));
    const track=make('div','gtpo-v71-shot-bar'),fill=make('div','gtpo-v71-shot-fill');
