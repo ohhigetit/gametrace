@@ -12292,6 +12292,7 @@ function gtGamesFeaturedBannerV1(selectedGame=null, options={}){
    badgeText=a>b?'WIN':a<b?'LOSS':'TIE';tone=a<b?'loss':'';
  }
  const totals=(()=>{try{return C.totals(C.filtered(g))||{}}catch{return{}}})();
+ const shootingStat=(made,attempted)=>Number.isFinite(attempted)?shootingText(made,attempted):'—';
  const banner=window.GameTraceComponents.GameBannerV2({
    gameId:g.id,team:g.team,opponent:g.opponent,score,contextDate,
    gameType:g.gameType,badgeText,tone,
@@ -12299,8 +12300,8 @@ function gtGamesFeaturedBannerV1(selectedGame=null, options={}){
    stats:totals,
    details:{date:contextDate,league:g.league,gameType:g.gameType,player:g.player,
             ft:totals.mft,foul:totals.pf,tov:totals.to,
-            fgPct:C.pctText(totals.fgm,totals.fga),threePct:C.pctText(totals.m3,totals.a3),
-            twoPct:C.pctText(totals.m2,totals.a2),ftPct:C.pctText(totals.mft,totals.aft)},
+            fgPct:shootingStat(totals.fgm,totals.fga),threePct:shootingStat(totals.m3,totals.a3),
+            twoPct:shootingStat(totals.m2,totals.a2),ftPct:shootingStat(totals.mft,totals.aft)},
    note:isLive?'Game in progress. Statistics shown are recorded so far.':
        'Completed game. Open Game to review recorded plays and analytics.'
  });
