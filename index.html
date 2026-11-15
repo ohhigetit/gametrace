@@ -4657,6 +4657,9 @@ html[data-theme] #app.gt-app #trainingContent .up1-title svg{display:block!impor
       if(val!==undefined&&val!==null&&Number.isFinite(Number(val)))
         field(secondaryStats,label,Math.round(Number(val)));
     }
+    for(const [label,key] of [['FG%','fgPct'],['3PT%','threePct'],['2PT%','twoPct'],['FT%','ftPct']]){
+      field(secondaryStats,label,details[key]);
+    }
     append(secondary,info,secondaryStats,element('div','gtgames-note',note));
     append(extra,secondary);
     return SharedBannerV2({gameId,primary:row,details:extra});
@@ -6434,7 +6437,7 @@ html[data-theme] #app.gt-app #reportsContent #gt-scoreboard-review .up1-header{
  margin-bottom:18px;
 }
 html[data-theme] #app.gt-app #reportsContent #gt-scoreboard-review .gtgr-v1-table[data-mode="shooting"] .gtgr-v1-data-row{
- grid-template-columns:minmax(82px,2fr) 34px repeat(3,minmax(0,1fr))!important;
+ grid-template-columns:minmax(82px,2fr) 34px repeat(4,minmax(0,1fr))!important;
 }
 html[data-theme] #app.gt-app #reportsContent #gt-scoreboard-review .gt-scoreboard-context{
  display:flex;align-items:baseline;justify-content:flex-start;
@@ -6466,7 +6469,7 @@ html[data-theme] #app.gt-app #reportsContent #gt-scoreboard-review .gt-scoreboar
 }
 @media(max-width:390px){
  html[data-theme] #app.gt-app #reportsContent #gt-scoreboard-review .gtgr-v1-table[data-mode="shooting"] .gtgr-v1-data-row{
-  grid-template-columns:minmax(68px,2fr) 24px repeat(3,minmax(0,1fr))!important;
+  grid-template-columns:minmax(68px,2fr) 24px repeat(4,minmax(0,1fr))!important;
  }
  html[data-theme] #app.gt-app #reportsContent #gt-scoreboard-review .gt-scoreboard-selected-section .gtc-section-title{
   font-size:17px;
@@ -6553,30 +6556,26 @@ html[data-theme] #app.gt-app #reportsContent #gt-scoreboard-review > .up1-footer
 @media(max-width:380px){html[data-theme] #app.gt-app #reportsContent #gt-scoreboard-review .up1-title h1{font-size:23px!important}}
 </style><style id="gt-sky-native-style">
 
-/* Sky V1.2: review-only global companion, based on the app's gt467 bottom-sheet pattern. */
-/* Sky V1.3 — separate right-edge floating tab; deliberately not part of the Prayer/Commitment rail. */
+/* Sky fits beside Menu in the shared app header. */
+.gt-top-actions{display:flex;align-items:center;gap:8px;flex:none}
 #gt-sky-launcher{
-  position:fixed;
-  right:0;
-  bottom:max(14px,env(safe-area-inset-bottom));
-  z-index:9900;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:64px;
-  min-height:68px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  flex:0 0 44px;
+  width:44px;
+  height:44px;
+  min-height:44px;
   padding:0;
-  border:1px solid #b8d8c1;
-  border-right:0;
-  border-radius:19px 0 0 19px;
-  background:#d7eddd;
-  color:#17613b;
-  box-shadow:0 5px 17px rgba(12,44,24,.12);
+  border:1px solid var(--gt-edge,#b8d8c1);
+  border-radius:12px;
+  background:var(--gt-surface,#d7eddd);
   cursor:pointer;
-  transition:background .15s ease,transform .15s ease;
+  transition:border-color .15s ease;
 }
-#gt-sky-launcher:hover{background:#c7e6d1}
-#gt-sky-launcher svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#gt-sky-launcher:hover{border-color:var(--gt-accent,#327a49)}
+#gt-sky-launcher .gt-sky-icon{display:block;width:24px;height:24px;color:var(--gt-accent,#17613b)}
+#gt-sky-launcher[hidden]{display:none!important}
 #gt-sky-launcher .gt-sky-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #gt-sky-launcher[aria-expanded="true"]{visibility:hidden}
 #gt-sky-launcher:focus-visible,#gt-sky-close:focus-visible,#gt-sky-send:focus-visible{outline:3px solid #327a49;outline-offset:3px}
@@ -6597,19 +6596,6 @@ html.gt-cover-open #gt-sky-launcher{display:none}
 #gt-sky-input{flex:1;min-width:0;border:1px solid #d7e2d9;background:white;border-radius:12px;padding:12px;font-size:16px;color:#233b2d}
 #gt-sky-send{border:0;border-radius:12px;background:#297548;color:white;padding:0 17px;font-weight:750;cursor:pointer}
 @media (min-width:700px){#gt-sky-overlay{align-items:center;padding:18px}#gt-sky-panel{border-radius:24px;height:min(75dvh,680px)}}
-
-/* Full-app integration against November 11 development baseline.
- * Approved Notebook side tabs sit at bottom:82px + safe-area. Keep Sky below
- * their rail, with a visible separation and no changes to existing controls. */
-/* V1.4: lift Sky 16px and use the approved V3 circular character avatar.
-   The Notebook Prayer/Commitment rail starts at 82px above the safe area. */
-#gt-sky-launcher{bottom:calc(26px + env(safe-area-inset-bottom,0px));width:42px;height:45px;min-height:45px;border-radius:12px 0 0 12px}
-#gt-sky-launcher .gt-sky-avatar{width:38px;height:38px;display:block;object-fit:cover;border-radius:50%;background:#eaf3e9}
-
-#gt-sky-launcher[hidden]{display:none!important}
-#gt-sky-overlay[hidden]{display:none!important}
-
-#gt-sky-launcher[hidden]{display:none!important}
 
 </style><style id="gt-settings-groups">
 html[data-theme] #app.app.gt-app #settingsContent .gt-settings-group {
@@ -6734,7 +6720,7 @@ html.gt-cover-open,html.gt-cover-open body{overflow:hidden;background:#0d0c0a}
 
 
 <main class="app gt-app" id="app">
-<header class="top"><button class="brand brand-button" id="brandHome" aria-label="Open Home Court"><img class="app-brand-icon" src="data:image/png;base64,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" alt="" width="32" height="32">Game<span>Trace</span></button><button id="settingsButton" class="settings-button" type="button" aria-expanded="false" aria-controls="menuView"><span class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></span><span id="menuLabel">Menu</span></button></header>
+<header class="top"><button class="brand brand-button" id="brandHome" aria-label="Open Home Court"><img class="app-brand-icon" src="data:image/png;base64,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" alt="" width="32" height="32">Game<span>Trace</span></button><div class="gt-top-actions"><button id="settingsButton" class="settings-button" type="button" aria-expanded="false" aria-controls="menuView"><span class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></span><span id="menuLabel">Menu</span></button></div></header>
 <div class="save-bar"><button class="save-status" id="saveStatus" aria-label="Saving status">Ready</button><button id="retrySave" hidden>Retry</button><span class="device-note">On this device</span></div><p class="save-error-line" id="saveErrorLine" role="status"></p>
 <section class="app-view" id="menuView" hidden><div class="content" id="menuContent"></div></section>
 <section class="app-view" id="setupView" hidden><div class="content" id="setupContent"></div></section>
@@ -12290,13 +12276,16 @@ function gtGamesFeaturedBannerV1(selectedGame=null, options={}){
    badgeText=a>b?'WIN':a<b?'LOSS':'TIE';tone=a<b?'loss':'';
  }
  const totals=(()=>{try{return C.totals(C.filtered(g))||{}}catch{return{}}})();
+ const shootingStat=(made,attempted)=>Number.isFinite(attempted)?shootingText(made,attempted):'—';
  const banner=window.GameTraceComponents.GameBannerV2({
    gameId:g.id,team:g.team,opponent:g.opponent,score,contextDate,
    gameType:g.gameType,badgeText,tone,
    period:isLive&&g.settings?String(g.settings.current||'')+(g.settings.format==='halves'?'H':'Q'):null,
    stats:totals,
    details:{date:contextDate,league:g.league,gameType:g.gameType,player:g.player,
-            ft:totals.ft,foul:totals.foul,tov:totals.tov},
+            ft:totals.mft,foul:totals.pf,tov:totals.to,
+            fgPct:shootingStat(totals.fgm,totals.fga),threePct:shootingStat(totals.m3,totals.a3),
+            twoPct:shootingStat(totals.m2,totals.a2),ftPct:shootingStat(totals.mft,totals.aft)},
    note:isLive?'Game in progress. Statistics shown are recorded so far.':
        'Completed game. Open Game to review recorded plays and analytics.'
  });
@@ -13093,20 +13082,37 @@ renderStats=function(...args){
 (function(){
 'use strict';
 const $r=()=>document.getElementById('reportsContent'),mk=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=String(txt);return n;};
-const modes={primary:[['pts','PTS'],['reb','REB'],['ast','AST'],['stl','STL']],secondary:[['drive','DRV'],['defstop','DEF'],['to','TOV'],['pf','FLS']],shooting:[['fg','FG%'],['three','3PT%'],['ft','FT%']]};
+const modes={primary:[['pts','PTS'],['reb','REB'],['ast','AST'],['stl','STL']],secondary:[['drive','DRV'],['defstop','DEF'],['to','TOV'],['pf','FLS']],shooting:[['fg','FG%'],['two','2PT%'],['three','3PT%'],['ft','FT%']]};
 const colors=['#087d42','#3b82a4','#b47d33','#a16c9d'];
 const selection={id:null,mode:'primary',metrics:new Set(['pts'])};
 function safeInt(n){return Number.isFinite(+n)?Math.max(0,Math.round(+n)):0}
-function val(r,key){const t=r.t;if(key==='fg')return t.fga?100*t.fgm/t.fga:null;if(key==='three')return t.a3?100*t.m3/t.a3:null;if(key==='ft')return t.aft?100*t.mft/t.aft:null;return t[key]??0}
+function val(r,key){
+ const counts=shot(r,key);
+ if(!counts)return r.t[key]??0;
+ const [made,attempted]=counts;
+ return attempted?100*made/attempted:null;
+}
 function fmt(r,key){const n=val(r,key);return n===null?'—':String(Math.round(n))+(selection.mode==='shooting'?'%':'')}
-function shot(r,key){const t=r.t;return key==='fg'?[t.fgm,t.fga]:key==='three'?[t.m3,t.a3]:[t.mft,t.aft]}
+function shot({t},key){
+ switch(key){
+  case 'fg': return [t.fgm,t.fga];
+  case 'two': return [t.m2,t.a2];
+  case 'three': return [t.m3,t.a3];
+  case 'ft': return [t.mft,t.aft];
+ }
+}
 function select(id){selection.id=id;renderScoreboardReview()}
 /* Approved Performance Overview Banner V7.1: 30 / 35 / 35, native SharedBanner V2 wrapper. */
 function overview(rows){
  const games=rows.length;
  const wins=rows.filter(({g})=>g.finalScore&&g.finalScore.team>g.finalScore.opponent).length;
  const losses=rows.filter(({g})=>g.finalScore&&g.finalScore.team<g.finalScore.opponent).length;
- const t=rows.reduce((sum,{t})=>{for(const k of ['pts','reb','ast','stl','fgm','fga','m3','a3','mft','aft'])sum[k]+=(t[k]||0);return sum},{pts:0,reb:0,ast:0,stl:0,fgm:0,fga:0,m3:0,a3:0,mft:0,aft:0});
+ const totals={pts:0,reb:0,ast:0,stl:0,fgm:0,fga:0,m2:0,a2:0,m3:0,a3:0,mft:0,aft:0};
+ const statKeys=Object.keys(totals);
+ const t=rows.reduce((sum,{t})=>{
+  for(const key of statKeys)sum[key]+=t[key]||0;
+  return sum;
+ },totals);
  const wrap=mk('div','gtpo-v71-wrap');
  let average=true;
  const body=mk('div','gtpo-v71-body');
@@ -13152,7 +13158,7 @@ function overview(rows){
   const col=make('div','gtpo-v71-column');
   col.append(make('span','gtpo-v71-kicker','Shooting efficiency'));
   const list=make('div','gtpo-v71-shooting');
-  for(const [name,m,n] of [['FG',t.fgm,t.fga],['3PT',t.m3,t.a3],['FT',t.mft,t.aft]]){
+  for(const [name,m,n] of [['FG',t.fgm,t.fga],['2PT',t.m2,t.a2],['3PT',t.m3,t.a3],['FT',t.mft,t.aft]]){
    const percent=pct(m,n),item=make('div','gtpo-v71-shot'),head=make('div','gtpo-v71-shot-head');
    head.append(make('span','gtpo-v71-shot-name',name),make('strong','gtpo-v71-shot-value',percent===null?'—':percent+'%'));
    const track=make('div','gtpo-v71-shot-bar'),fill=make('div','gtpo-v71-shot-fill');
@@ -13517,12 +13523,10 @@ renderSchedule=function(...args){
 
 /* Notebook Side Tabs V5 — approved collapsible tab rail + personal statement panel.
    Data adapter: existing GameTrace personalRecords, no preview localStorage keys. */
-let gtNotebookSideTabsV5Cleanup=null;
-function gtNotebookSideTabsV5Mount(){
- if(gtNotebookSideTabsV5Cleanup){gtNotebookSideTabsV5Cleanup();gtNotebookSideTabsV5Cleanup=null}
- if(ui.screen!=='notebook')return;
- const root=document.getElementById('notebookContent'),page=root?.querySelector('.up1-page');
- if(!root||!page)return;
+let gtNotebookSideTabsV5=null;
+function gtNotebookSideTabsV5Mount(scope,playerKey){
+ const root=document.getElementById('notebookContent');
+ if(!root?.querySelector('.up1-page'))return null;
  const svg={
   prayer:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>',
   commitment:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 12 4.1 4.1a2 2 0 0 0 2.8 0l2.1-2.1"/><path d="m8 17 1.1 1.1a2 2 0 0 0 2.8 0l2.1-2.1"/><path d="m13 19 1.1 1.1a2 2 0 0 0 2.8 0L18 16"/><path d="m2 7 4 4 4-4 1.4-1.4a2 2 0 0 1 2.8 0L16 7"/><path d="m22 7-5 5"/><path d="m14 6 2.1-1a2 2 0 0 1 2.4.5L22 9"/></svg>'
@@ -13564,8 +13568,9 @@ function gtNotebookSideTabsV5Mount(){
  const edit=document.createElement('button');edit.type='button';edit.className='gt-nstv5-action';edit.textContent='Edit';
  const save=document.createElement('button');save.type='button';save.className='gt-nstv5-action primary';save.textContent='Save';
  foot.append(cancel,edit,save);panel.append(head,panelBody,foot);host.append(scrim,panel);
- root.append(host);
- let selected=null,editing=false,lastFocus=null;
+ // Keep the drawer outside the contents replaced by renderNotebook().
+ document.getElementById('notebookView').append(host);
+ let selected=null,editing=false,lastFocus=null,editSnapshot=null;
  function getRecord(type){
   if(!playerContext.player)return null;
   return db.personalRecords.find(n=>!n.deletedAt&&n.type===type&&T.playerKey(n.player)===T.playerKey(playerContext.player))||null;
@@ -13603,17 +13608,21 @@ function gtNotebookSideTabsV5Mount(){
  Object.entries(tabBtns).forEach(([kind,tab])=>tab.addEventListener('click',()=>open(kind)));
  visibility.addEventListener('click',()=>setVisible(rail.classList.contains('is-hidden')));setVisible(true);
  closeBtn.addEventListener('click',close);scrim.addEventListener('click',close);
- edit.addEventListener('click',()=>{editing=true;editor.value=getRecord(selected)?.body||'';renderPanel();editor.focus()});
+ edit.addEventListener('click',()=>{
+  const record=getRecord(selected);
+  editSnapshot=record?fingerprint(record):null;
+  editor.value=record?.body||'';
+  editing=true;renderPanel();editor.focus();
+ });
  cancel.addEventListener('click',()=>{editing=false;renderPanel()});
  save.addEventListener('click',()=>{
   if(!selected||!playerContext.player)return;
   const type=selected,player=playerContext.player,id=type+'-'+T.hash(T.playerKey(player)).toString(36);
-  const original=getRecord(type),snapshot=original?fingerprint(original):null;
   try{
    personalCommit(data=>{
     const current=data.personalRecords.find(n=>n.id===id);
-    if((current?fingerprint(current):null)!==snapshot)throw Error('This entry changed. Reopen it before saving.');
-    const at=C.now(),record=J.record({id,player,type,body:editor.value.trim(),createdAt:original?.createdAt||at,updatedAt:at});
+    if((current?fingerprint(current):null)!==editSnapshot)throw Error('This entry changed. Cancel editing and reopen the edit form before saving.');
+    const at=C.now(),record=J.record({id,player,type,body:editor.value.trim(),createdAt:current?.createdAt||at,updatedAt:at});
     const pos=data.personalRecords.findIndex(n=>n.id===id);if(pos<0)data.personalRecords.push(record);else data.personalRecords[pos]=record;
    });
    editing=false;renderPanel();
@@ -13631,21 +13640,41 @@ function gtNotebookSideTabsV5Mount(){
  }
  document.addEventListener('keydown',onKey);
  function alignRail(){
-  if(!root.isConnected)return;
+  const page=root.querySelector('.up1-page');
+  if(!page)return;
   const rect=page.getBoundingClientRect(),width=rail.offsetWidth||42;
   rail.style.left=Math.max(0,Math.min(window.innerWidth-width,rect.right-width+1))+'px';
  }
  window.addEventListener('resize',alignRail);window.addEventListener('scroll',alignRail,{passive:true});alignRail();
- gtNotebookSideTabsV5Cleanup=()=>{
-  document.removeEventListener('keydown',onKey);window.removeEventListener('resize',alignRail);window.removeEventListener('scroll',alignRail);
-  host.remove();
+ return {
+  scope,playerKey,
+  refresh(){alignRail();if(!editing)renderPanel()},
+  cleanup(){
+   document.removeEventListener('keydown',onKey);window.removeEventListener('resize',alignRail);window.removeEventListener('scroll',alignRail);
+   host.remove();
+  }
  };
 }
 const gtNotebookWithAllNotesAndSideTabs=renderNotebook;
 renderNotebook=function(...args){
  const result=gtNotebookWithAllNotesAndSideTabs(...args);
- if(ui.screen==='notebook')gtNotebookSideTabsV5Mount();
+ if(ui.screen!=='notebook')return result;
+ const scope=playerContext.scope,playerKey=T.playerKey(playerContext.player);
+ if(gtNotebookSideTabsV5?.scope===scope&&gtNotebookSideTabsV5?.playerKey===playerKey){
+  gtNotebookSideTabsV5.refresh();
+ }else{
+  gtNotebookSideTabsV5?.cleanup();
+  gtNotebookSideTabsV5=gtNotebookSideTabsV5Mount(scope,playerKey);
+ }
  return result;
+};
+const gtRenderWithNotebookSideTabs=render;
+render=function(...args){
+ if(ui.screen!=='notebook'&&gtNotebookSideTabsV5){
+  gtNotebookSideTabsV5.cleanup();
+  gtNotebookSideTabsV5=null;
+ }
+ return gtRenderWithNotebookSideTabs(...args);
 };
 })();
 
@@ -14163,44 +14192,44 @@ html[data-theme] #app.gt-app #notebookContent .up1-action.gt-notebook-new-note-a
 }
 html[data-theme=courtside] #app.gt-app #notebookContent .up1-action.gt-notebook-new-note-action{background:#2a4934!important;border-color:#416d50!important;color:#e4f6e6!important}
 html[data-theme] #app.gt-app #notebookContent .up1-action.gt-notebook-new-note-action svg{height:21px!important;width:21px!important;flex:0 0 21px!important}
-#app.gt-app #notebookContent .gt-nstv5-host{--nst-ink:#172119;--nst-muted:#59655b;--nst-accent:#087b40;--nst-edge:#cedbd2;--nst-tab1:#dcefe0;--nst-tab2:#cbe5d2}
-#app.gt-app #notebookContent .gt-nstv5-host *{box-sizing:border-box}
-#app.gt-app #notebookContent .gt-nstv5-rail{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom,0px));top:auto;left:calc(100vw - 42px);width:42px;z-index:120;pointer-events:none}
-#app.gt-app #notebookContent .gt-nstv5-tabs{width:42px;display:flex;flex-direction:column;gap:10px;pointer-events:auto}
-#app.gt-app #notebookContent .gt-nstv5-tab{height:47px;width:42px;display:flex;align-items:center;justify-content:center;padding:0;background:var(--nst-tab1)!important;color:#165c35!important;border:1px solid #b7d6bf!important;border-right:0!important;border-radius:12px 0 0 12px!important;cursor:pointer;box-shadow:2px 2px 4px rgba(25,62,40,.035);transition:background .15s,transform .15s}
-#app.gt-app #notebookContent .gt-nstv5-tab.commitment{background:var(--nst-tab2)!important}
-#app.gt-app #notebookContent .gt-nstv5-tab:hover,#app.gt-app #notebookContent .gt-nstv5-tab[aria-pressed=true]{background:#a7d7b6!important;transform:translateX(-2px)}
-#app.gt-app #notebookContent .gt-nstv5-tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-#app.gt-app #notebookContent .gt-nstv5-visibility{pointer-events:auto;display:flex;align-items:center;justify-content:center;width:42px;height:28px;margin-top:7px;padding:0;background:#eff6f0!important;color:#165c35!important;border:1px solid #b7d6bf!important;border-right:0!important;border-radius:9px 0 0 9px!important;cursor:pointer;box-shadow:0 2px 5px rgba(25,62,40,.07)}
-#app.gt-app #notebookContent .gt-nstv5-visibility svg{width:16px;height:16px;transition:transform .15s}
-#app.gt-app #notebookContent .gt-nstv5-rail.is-hidden .gt-nstv5-tabs{display:none!important}
-#app.gt-app #notebookContent .gt-nstv5-rail.is-hidden .gt-nstv5-visibility{height:42px;background:#dcefe0!important;margin-top:0}
-#app.gt-app #notebookContent .gt-nstv5-rail.is-hidden .gt-nstv5-visibility svg{transform:rotate(180deg)}
-#app.gt-app #notebookContent .gt-nstv5-scrim{position:fixed;inset:0;background:rgba(13,38,23,.38);z-index:190;display:none}
-#app.gt-app #notebookContent .gt-nstv5-scrim.open{display:block}
-#app.gt-app #notebookContent .gt-nstv5-panel{position:fixed;z-index:191;top:0;right:0;bottom:0;width:min(420px,100vw);background:#fff!important;color:var(--nst-ink)!important;box-shadow:-14px 0 35px rgba(13,38,23,.12);transform:translateX(105%);transition:transform .24s ease;display:flex;flex-direction:column}
-#app.gt-app #notebookContent .gt-nstv5-panel.open{transform:translateX(0)}
-#app.gt-app #notebookContent .gt-nstv5-panel-head{padding:22px 20px 15px;border-bottom:1px solid var(--nst-edge);display:flex;align-items:center;justify-content:space-between;gap:10px}
-#app.gt-app #notebookContent .gt-nstv5-panel-title{display:flex;align-items:center;gap:12px}
-#app.gt-app #notebookContent .gt-nstv5-panel-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:11px;background:#e8f4e9;color:var(--nst-accent)}
-#app.gt-app #notebookContent .gt-nstv5-panel-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-#app.gt-app #notebookContent .gt-nstv5-panel h2{font-size:19px!important;margin:0 0 3px!important;color:var(--nst-ink)!important}
-#app.gt-app #notebookContent .gt-nstv5-panel-head p{margin:0!important;color:var(--nst-muted)!important;font-size:11px!important}
-#app.gt-app #notebookContent .gt-nstv5-icon-btn{min-width:36px;min-height:36px;border:1px solid var(--nst-edge)!important;background:#fff!important;border-radius:8px!important;font-size:21px!important;cursor:pointer;color:var(--nst-muted)!important}
-#app.gt-app #notebookContent .gt-nstv5-body{padding:23px 21px;overflow:auto;flex:1}
-#app.gt-app #notebookContent .gt-nstv5-label{font-size:10px!important;letter-spacing:.7px;color:var(--nst-accent)!important;font-weight:800!important;text-transform:uppercase;margin:0 0 13px!important}
-#app.gt-app #notebookContent .gt-nstv5-statement{font-size:19px!important;font-weight:600!important;line-height:1.65!important;font-style:italic;white-space:pre-wrap;overflow-wrap:anywhere;margin:0!important;color:var(--nst-ink)!important}
-#app.gt-app #notebookContent .gt-nstv5-statement.is-empty{font-size:14px!important;color:var(--nst-muted)!important;font-style:normal}
-#app.gt-app #notebookContent .gt-nstv5-edit-label{font-size:11px!important;font-weight:800!important;color:var(--nst-muted)!important;display:block;margin-bottom:8px}
-#app.gt-app #notebookContent .gt-nstv5-editor{width:100%;min-height:190px;resize:vertical;border:1px solid var(--nst-edge)!important;border-radius:10px!important;background:#f9fbf9!important;color:var(--nst-ink)!important;font-size:15px!important;font-weight:500!important;line-height:1.65!important;padding:13px!important}
-#app.gt-app #notebookContent .gt-nstv5-error{color:#b91c1c;font-size:12px}
-#app.gt-app #notebookContent .gt-nstv5-foot{padding:14px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--nst-edge);display:flex;gap:8px;justify-content:flex-end}
-#app.gt-app #notebookContent .gt-nstv5-action{border:1px solid #b6d1bd!important;border-radius:9px!important;padding:10px 15px!important;min-height:40px;background:#fff!important;color:var(--nst-accent)!important;font-size:12px!important;font-weight:750!important;cursor:pointer}
-#app.gt-app #notebookContent .gt-nstv5-action.primary{background:var(--nst-accent)!important;color:white!important;border-color:var(--nst-accent)!important}
-#app.gt-app #notebookContent .gt-nstv5-host [hidden]{display:none!important}
-#app.gt-app #notebookContent .gt-nstv5-visibility:focus-visible,#app.gt-app #notebookContent .gt-nstv5-tab:focus-visible,#app.gt-app #notebookContent .gt-nstv5-action:focus-visible{outline:2px solid var(--nst-accent);outline-offset:2px}
-@media(max-width:430px){#app.gt-app #notebookContent .gt-nstv5-rail{width:39px;bottom:calc(82px + env(safe-area-inset-bottom,0px))}#app.gt-app #notebookContent .gt-nstv5-tabs{width:39px}#app.gt-app #notebookContent .gt-nstv5-tab{width:39px;height:45px}#app.gt-app #notebookContent .gt-nstv5-visibility{width:39px}#app.gt-app #notebookContent .gt-nstv5-panel{width:100vw}}
-@media(prefers-reduced-motion:reduce){#app.gt-app #notebookContent .gt-nstv5-panel,#app.gt-app #notebookContent .gt-nstv5-tab{transition:none}}
+#app.gt-app #notebookView .gt-nstv5-host{--nst-ink:#172119;--nst-muted:#59655b;--nst-accent:#087b40;--nst-edge:#cedbd2;--nst-tab1:#dcefe0;--nst-tab2:#cbe5d2}
+#app.gt-app #notebookView .gt-nstv5-host *{box-sizing:border-box}
+#app.gt-app #notebookView .gt-nstv5-rail{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom,0px));top:auto;left:calc(100vw - 42px);width:42px;z-index:120;pointer-events:none}
+#app.gt-app #notebookView .gt-nstv5-tabs{width:42px;display:flex;flex-direction:column;gap:10px;pointer-events:auto}
+#app.gt-app #notebookView .gt-nstv5-tab{height:47px;width:42px;display:flex;align-items:center;justify-content:center;padding:0;background:var(--nst-tab1)!important;color:#165c35!important;border:1px solid #b7d6bf!important;border-right:0!important;border-radius:12px 0 0 12px!important;cursor:pointer;box-shadow:2px 2px 4px rgba(25,62,40,.035);transition:background .15s,transform .15s}
+#app.gt-app #notebookView .gt-nstv5-tab.commitment{background:var(--nst-tab2)!important}
+#app.gt-app #notebookView .gt-nstv5-tab:hover,#app.gt-app #notebookView .gt-nstv5-tab[aria-pressed=true]{background:#a7d7b6!important;transform:translateX(-2px)}
+#app.gt-app #notebookView .gt-nstv5-tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#app.gt-app #notebookView .gt-nstv5-visibility{pointer-events:auto;display:flex;align-items:center;justify-content:center;width:42px;height:28px;margin-top:7px;padding:0;background:#eff6f0!important;color:#165c35!important;border:1px solid #b7d6bf!important;border-right:0!important;border-radius:9px 0 0 9px!important;cursor:pointer;box-shadow:0 2px 5px rgba(25,62,40,.07)}
+#app.gt-app #notebookView .gt-nstv5-visibility svg{width:16px;height:16px;transition:transform .15s}
+#app.gt-app #notebookView .gt-nstv5-rail.is-hidden .gt-nstv5-tabs{display:none!important}
+#app.gt-app #notebookView .gt-nstv5-rail.is-hidden .gt-nstv5-visibility{height:42px;background:#dcefe0!important;margin-top:0}
+#app.gt-app #notebookView .gt-nstv5-rail.is-hidden .gt-nstv5-visibility svg{transform:rotate(180deg)}
+#app.gt-app #notebookView .gt-nstv5-scrim{position:fixed;inset:0;background:rgba(13,38,23,.38);z-index:190;display:none}
+#app.gt-app #notebookView .gt-nstv5-scrim.open{display:block}
+#app.gt-app #notebookView .gt-nstv5-panel{position:fixed;z-index:191;top:0;right:0;bottom:0;width:min(420px,100vw);background:#fff!important;color:var(--nst-ink)!important;box-shadow:-14px 0 35px rgba(13,38,23,.12);transform:translateX(105%);transition:transform .24s ease;display:flex;flex-direction:column}
+#app.gt-app #notebookView .gt-nstv5-panel.open{transform:translateX(0)}
+#app.gt-app #notebookView .gt-nstv5-panel-head{padding:22px 20px 15px;border-bottom:1px solid var(--nst-edge);display:flex;align-items:center;justify-content:space-between;gap:10px}
+#app.gt-app #notebookView .gt-nstv5-panel-title{display:flex;align-items:center;gap:12px}
+#app.gt-app #notebookView .gt-nstv5-panel-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:11px;background:#e8f4e9;color:var(--nst-accent)}
+#app.gt-app #notebookView .gt-nstv5-panel-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#app.gt-app #notebookView .gt-nstv5-panel h2{font-size:19px!important;margin:0 0 3px!important;color:var(--nst-ink)!important}
+#app.gt-app #notebookView .gt-nstv5-panel-head p{margin:0!important;color:var(--nst-muted)!important;font-size:11px!important}
+#app.gt-app #notebookView .gt-nstv5-icon-btn{min-width:36px;min-height:36px;border:1px solid var(--nst-edge)!important;background:#fff!important;border-radius:8px!important;font-size:21px!important;cursor:pointer;color:var(--nst-muted)!important}
+#app.gt-app #notebookView .gt-nstv5-body{padding:23px 21px;overflow:auto;flex:1}
+#app.gt-app #notebookView .gt-nstv5-label{font-size:10px!important;letter-spacing:.7px;color:var(--nst-accent)!important;font-weight:800!important;text-transform:uppercase;margin:0 0 13px!important}
+#app.gt-app #notebookView .gt-nstv5-statement{font-size:19px!important;font-weight:600!important;line-height:1.65!important;font-style:italic;white-space:pre-wrap;overflow-wrap:anywhere;margin:0!important;color:var(--nst-ink)!important}
+#app.gt-app #notebookView .gt-nstv5-statement.is-empty{font-size:14px!important;color:var(--nst-muted)!important;font-style:normal}
+#app.gt-app #notebookView .gt-nstv5-edit-label{font-size:11px!important;font-weight:800!important;color:var(--nst-muted)!important;display:block;margin-bottom:8px}
+#app.gt-app #notebookView .gt-nstv5-editor{width:100%;min-height:190px;resize:vertical;border:1px solid var(--nst-edge)!important;border-radius:10px!important;background:#f9fbf9!important;color:var(--nst-ink)!important;font-size:15px!important;font-weight:500!important;line-height:1.65!important;padding:13px!important}
+#app.gt-app #notebookView .gt-nstv5-error{color:#b91c1c;font-size:12px}
+#app.gt-app #notebookView .gt-nstv5-foot{padding:14px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--nst-edge);display:flex;gap:8px;justify-content:flex-end}
+#app.gt-app #notebookView .gt-nstv5-action{border:1px solid #b6d1bd!important;border-radius:9px!important;padding:10px 15px!important;min-height:40px;background:#fff!important;color:var(--nst-accent)!important;font-size:12px!important;font-weight:750!important;cursor:pointer}
+#app.gt-app #notebookView .gt-nstv5-action.primary{background:var(--nst-accent)!important;color:white!important;border-color:var(--nst-accent)!important}
+#app.gt-app #notebookView .gt-nstv5-host [hidden]{display:none!important}
+#app.gt-app #notebookView .gt-nstv5-visibility:focus-visible,#app.gt-app #notebookView .gt-nstv5-tab:focus-visible,#app.gt-app #notebookView .gt-nstv5-action:focus-visible{outline:2px solid var(--nst-accent);outline-offset:2px}
+@media(max-width:430px){#app.gt-app #notebookView .gt-nstv5-rail{width:39px;bottom:calc(82px + env(safe-area-inset-bottom,0px))}#app.gt-app #notebookView .gt-nstv5-tabs{width:39px}#app.gt-app #notebookView .gt-nstv5-tab{width:39px;height:45px}#app.gt-app #notebookView .gt-nstv5-visibility{width:39px}#app.gt-app #notebookView .gt-nstv5-panel{width:100vw}}
+@media(prefers-reduced-motion:reduce){#app.gt-app #notebookView .gt-nstv5-panel,#app.gt-app #notebookView .gt-nstv5-tab{transition:none}}
 </style>
 <style id="gt-notebook-banners-homecourt-surface-v1">
 /* Match the exact approved Home Court SharedBanner V2 surface.
@@ -14263,7 +14292,7 @@ html[data-theme] #app.gt-app .gttsv2-banner :is(.gttsv2-achievement,.gttsv2-skil
 <style id="gt-notebook-side-tabs-quarter-height-v1">
 /* My Prayer / My Commitment: approved compact drawer height, iPhone-first.
    Keep the existing panel DOM, footer actions, and scrolling behavior. */
-#app.gt-app #notebookContent .gt-nstv5-panel {
+#app.gt-app #notebookView .gt-nstv5-panel {
   top:auto!important;
   bottom:0!important;
   height:75vh!important;
@@ -14273,9 +14302,9 @@ html[data-theme] #app.gt-app .gttsv2-banner :is(.gttsv2-achievement,.gttsv2-skil
   border-radius:18px 18px 0 0!important;
   overflow:hidden;
 }
-#app.gt-app #notebookContent .gt-nstv5-panel-head {flex-shrink:0;}
-#app.gt-app #notebookContent .gt-nstv5-body {min-height:0;overflow-y:auto;}
-#app.gt-app #notebookContent .gt-nstv5-foot {flex-shrink:0;}
+#app.gt-app #notebookView .gt-nstv5-panel-head {flex-shrink:0;}
+#app.gt-app #notebookView .gt-nstv5-body {min-height:0;overflow-y:auto;}
+#app.gt-app #notebookView .gt-nstv5-foot {flex-shrink:0;}
 </style>
 
 <style id="gt-notebook-all-notes-transparent-v1">
@@ -14298,8 +14327,8 @@ html[data-theme] #app.gt-app #notebookContent .gt-an-v18-accordion {
   if(window.GameTraceSkyV1)return;
   const mk=(tag,props={},...children)=>{const n=document.createElement(tag);for(const [k,v] of Object.entries(props)){if(k==='class')n.className=v;else if(k==='text')n.textContent=v;else n.setAttribute(k,v)}for(const child of children)n.append(child);return n};
   const trigger=mk('button',{id:'gt-sky-launcher',type:'button','aria-label':'Open Sky companion','aria-haspopup':'dialog','aria-expanded':'false'});
-  const avatar=mk('img',{class:'gt-sky-avatar',src:'https://raw.githubusercontent.com/ohhigetit/gametrace/review/sky-v13-dev-baseline-20261111/components/sky-avatar-96.webp',alt:'','aria-hidden':'true',width:'38',height:'38',decoding:'async'});
-  trigger.append(avatar,mk('span',{class:'gt-sky-label',text:'Sky'}));
+  trigger.innerHTML='<svg class="gt-sky-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h1v4l5-4h5a3 3 0 0 0 3-3v-2"/><path d="M18 2c.5 3 1.5 4 4 4.5-2.5.5-3.5 1.5-4 4.5-.5-3-1.5-4-4-4.5C16.5 6 17.5 5 18 2ZM7 11h7"/></svg>';
+  trigger.append(mk('span',{class:'gt-sky-label',text:'Sky'}));
   const overlay=mk('div',{id:'gt-sky-overlay',hidden:''});
   const panel=mk('section',{id:'gt-sky-panel',role:'dialog','aria-modal':'true','aria-labelledby':'gt-sky-title',tabindex:'-1'});
   const handle=mk('div',{class:'gt467-handle','aria-hidden':'true'});
@@ -14310,7 +14339,9 @@ html[data-theme] #app.gt-app #notebookContent .gt-an-v18-accordion {
   const input=mk('input',{id:'gt-sky-input',type:'text',autocomplete:'off',placeholder:'Ask Sky anything…','aria-label':'Message Sky',maxlength:'2000'});
   const send=mk('button',{id:'gt-sky-send',type:'submit',text:'Send'});
   const form=mk('form',{id:'gt-sky-form'},input,send);
-  panel.append(handle,header,messages,form);overlay.append(panel);document.body.append(trigger,overlay);
+  panel.append(handle,header,messages,form);overlay.append(panel);
+  document.getElementById('settingsButton').before(trigger);
+  document.body.append(overlay);
 
   // Read-only, local context bridge. Nothing is sent to a server.
   // The host app can register its authoritative state getter at any time.

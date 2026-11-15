@@ -631,7 +631,7 @@ html[data-theme] #app.gt-app #reportsContent #gt-scoreboard-review .up1-header{
  margin-bottom:18px;
 }
 html[data-theme] #app.gt-app #reportsContent #gt-scoreboard-review .gtgr-v1-table[data-mode="shooting"] .gtgr-v1-data-row{
- grid-template-columns:minmax(82px,2fr) 34px repeat(3,minmax(0,1fr))!important;
+ grid-template-columns:minmax(82px,2fr) 34px repeat(4,minmax(0,1fr))!important;
 }
 html[data-theme] #app.gt-app #reportsContent #gt-scoreboard-review .gt-scoreboard-context{
  display:flex;align-items:baseline;justify-content:flex-start;
@@ -663,7 +663,7 @@ html[data-theme] #app.gt-app #reportsContent #gt-scoreboard-review .gt-scoreboar
 }
 @media(max-width:390px){
  html[data-theme] #app.gt-app #reportsContent #gt-scoreboard-review .gtgr-v1-table[data-mode="shooting"] .gtgr-v1-data-row{
-  grid-template-columns:minmax(68px,2fr) 24px repeat(3,minmax(0,1fr))!important;
+  grid-template-columns:minmax(68px,2fr) 24px repeat(4,minmax(0,1fr))!important;
  }
  html[data-theme] #app.gt-app #reportsContent #gt-scoreboard-review .gt-scoreboard-selected-section .gtc-section-title{
   font-size:17px;

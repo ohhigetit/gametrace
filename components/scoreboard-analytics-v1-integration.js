@@ -2,20 +2,37 @@
 (function(){
 'use strict';
 const $r=()=>document.getElementById('reportsContent'),mk=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=String(txt);return n;};
-const modes={primary:[['pts','PTS'],['reb','REB'],['ast','AST'],['stl','STL']],secondary:[['drive','DRV'],['defstop','DEF'],['to','TOV'],['pf','FLS']],shooting:[['fg','FG%'],['three','3PT%'],['ft','FT%']]};
+const modes={primary:[['pts','PTS'],['reb','REB'],['ast','AST'],['stl','STL']],secondary:[['drive','DRV'],['defstop','DEF'],['to','TOV'],['pf','FLS']],shooting:[['fg','FG%'],['two','2PT%'],['three','3PT%'],['ft','FT%']]};
 const colors=['#087d42','#3b82a4','#b47d33','#a16c9d'];
 const selection={id:null,mode:'primary',metrics:new Set(['pts'])};
 function safeInt(n){return Number.isFinite(+n)?Math.max(0,Math.round(+n)):0}
-function val(r,key){const t=r.t;if(key==='fg')return t.fga?100*t.fgm/t.fga:null;if(key==='three')return t.a3?100*t.m3/t.a3:null;if(key==='ft')return t.aft?100*t.mft/t.aft:null;return t[key]??0}
+function val(r,key){
+ const counts=shot(r,key);
+ if(!counts)return r.t[key]??0;
+ const [made,attempted]=counts;
+ return attempted?100*made/attempted:null;
+}
 function fmt(r,key){const n=val(r,key);return n===null?'—':String(Math.round(n))+(selection.mode==='shooting'?'%':'')}
-function shot(r,key){const t=r.t;return key==='fg'?[t.fgm,t.fga]:key==='three'?[t.m3,t.a3]:[t.mft,t.aft]}
+function shot({t},key){
+ switch(key){
+  case 'fg': return [t.fgm,t.fga];
+  case 'two': return [t.m2,t.a2];
+  case 'three': return [t.m3,t.a3];
+  case 'ft': return [t.mft,t.aft];
+ }
+}
 function select(id){selection.id=id;renderScoreboardReview()}
 /* Approved Performance Overview Banner V7.1: 30 / 35 / 35, native SharedBanner V2 wrapper. */
 function overview(rows){
  const games=rows.length;
  const wins=rows.filter(({g})=>g.finalScore&&g.finalScore.team>g.finalScore.opponent).length;
  const losses=rows.filter(({g})=>g.finalScore&&g.finalScore.team<g.finalScore.opponent).length;
- const t=rows.reduce((sum,{t})=>{for(const k of ['pts','reb','ast','stl','fgm','fga','m3','a3','mft','aft'])sum[k]+=(t[k]||0);return sum},{pts:0,reb:0,ast:0,stl:0,fgm:0,fga:0,m3:0,a3:0,mft:0,aft:0});
+ const totals={pts:0,reb:0,ast:0,stl:0,fgm:0,fga:0,m2:0,a2:0,m3:0,a3:0,mft:0,aft:0};
+ const statKeys=Object.keys(totals);
+ const t=rows.reduce((sum,{t})=>{
+  for(const key of statKeys)sum[key]+=t[key]||0;
+  return sum;
+ },totals);
  const wrap=mk('div','gtpo-v71-wrap');
  let average=true;
  const body=mk('div','gtpo-v71-body');
@@ -61,7 +78,7 @@ function overview(rows){
   const col=make('div','gtpo-v71-column');
   col.append(make('span','gtpo-v71-kicker','Shooting efficiency'));
   const list=make('div','gtpo-v71-shooting');
-  for(const [name,m,n] of [['FG',t.fgm,t.fga],['3PT',t.m3,t.a3],['FT',t.mft,t.aft]]){
+  for(const [name,m,n] of [['FG',t.fgm,t.fga],['2PT',t.m2,t.a2],['3PT',t.m3,t.a3],['FT',t.mft,t.aft]]){
    const percent=pct(m,n),item=make('div','gtpo-v71-shot'),head=make('div','gtpo-v71-shot-head');
    head.append(make('span','gtpo-v71-shot-name',name),make('strong','gtpo-v71-shot-value',percent===null?'—':percent+'%'));
    const track=make('div','gtpo-v71-shot-bar'),fill=make('div','gtpo-v71-shot-fill');
