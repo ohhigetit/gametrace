@@ -6556,30 +6556,26 @@ html[data-theme] #app.gt-app #reportsContent #gt-scoreboard-review > .up1-footer
 @media(max-width:380px){html[data-theme] #app.gt-app #reportsContent #gt-scoreboard-review .up1-title h1{font-size:23px!important}}
 </style><style id="gt-sky-native-style">
 
-/* Sky V1.2: review-only global companion, based on the app's gt467 bottom-sheet pattern. */
-/* Sky V1.3 — separate right-edge floating tab; deliberately not part of the Prayer/Commitment rail. */
+/* Sky fits beside Menu in the shared app header. */
+.gt-top-actions{display:flex;align-items:center;gap:8px;flex:none}
 #gt-sky-launcher{
-  position:fixed;
-  right:0;
-  bottom:max(14px,env(safe-area-inset-bottom));
-  z-index:9900;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:64px;
-  min-height:68px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  flex:0 0 44px;
+  width:44px;
+  height:44px;
+  min-height:44px;
   padding:0;
-  border:1px solid #b8d8c1;
-  border-right:0;
-  border-radius:19px 0 0 19px;
-  background:#d7eddd;
-  color:#17613b;
-  box-shadow:0 5px 17px rgba(12,44,24,.12);
+  border:1px solid var(--gt-edge,#b8d8c1);
+  border-radius:12px;
+  background:var(--gt-surface,#d7eddd);
   cursor:pointer;
-  transition:background .15s ease,transform .15s ease;
+  transition:border-color .15s ease;
 }
-#gt-sky-launcher:hover{background:#c7e6d1}
-#gt-sky-launcher svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#gt-sky-launcher:hover{border-color:var(--gt-accent,#327a49)}
+#gt-sky-launcher .gt-sky-avatar{width:38px;height:38px;display:block;object-fit:cover;border-radius:50%;background:#eaf3e9}
+#gt-sky-launcher[hidden]{display:none!important}
 #gt-sky-launcher .gt-sky-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #gt-sky-launcher[aria-expanded="true"]{visibility:hidden}
 #gt-sky-launcher:focus-visible,#gt-sky-close:focus-visible,#gt-sky-send:focus-visible{outline:3px solid #327a49;outline-offset:3px}
@@ -6600,19 +6596,6 @@ html.gt-cover-open #gt-sky-launcher{display:none}
 #gt-sky-input{flex:1;min-width:0;border:1px solid #d7e2d9;background:white;border-radius:12px;padding:12px;font-size:16px;color:#233b2d}
 #gt-sky-send{border:0;border-radius:12px;background:#297548;color:white;padding:0 17px;font-weight:750;cursor:pointer}
 @media (min-width:700px){#gt-sky-overlay{align-items:center;padding:18px}#gt-sky-panel{border-radius:24px;height:min(75dvh,680px)}}
-
-/* Full-app integration against November 11 development baseline.
- * Approved Notebook side tabs sit at bottom:82px + safe-area. Keep Sky below
- * their rail, with a visible separation and no changes to existing controls. */
-/* V1.4: lift Sky 16px and use the approved V3 circular character avatar.
-   The Notebook Prayer/Commitment rail starts at 82px above the safe area. */
-#gt-sky-launcher{bottom:calc(26px + env(safe-area-inset-bottom,0px));width:42px;height:45px;min-height:45px;border-radius:12px 0 0 12px}
-#gt-sky-launcher .gt-sky-avatar{width:38px;height:38px;display:block;object-fit:cover;border-radius:50%;background:#eaf3e9}
-
-#gt-sky-launcher[hidden]{display:none!important}
-#gt-sky-overlay[hidden]{display:none!important}
-
-#gt-sky-launcher[hidden]{display:none!important}
 
 </style><style id="gt-settings-groups">
 html[data-theme] #app.app.gt-app #settingsContent .gt-settings-group {
@@ -6737,7 +6720,7 @@ html.gt-cover-open,html.gt-cover-open body{overflow:hidden;background:#0d0c0a}
 
 
 <main class="app gt-app" id="app">
-<header class="top"><button class="brand brand-button" id="brandHome" aria-label="Open Home Court"><img class="app-brand-icon" src="data:image/png;base64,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" alt="" width="32" height="32">Game<span>Trace</span></button><button id="settingsButton" class="settings-button" type="button" aria-expanded="false" aria-controls="menuView"><span class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></span><span id="menuLabel">Menu</span></button></header>
+<header class="top"><button class="brand brand-button" id="brandHome" aria-label="Open Home Court"><img class="app-brand-icon" src="data:image/png;base64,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" alt="" width="32" height="32">Game<span>Trace</span></button><div class="gt-top-actions"><button id="settingsButton" class="settings-button" type="button" aria-expanded="false" aria-controls="menuView"><span class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></span><span id="menuLabel">Menu</span></button></div></header>
 <div class="save-bar"><button class="save-status" id="saveStatus" aria-label="Saving status">Ready</button><button id="retrySave" hidden>Retry</button><span class="device-note">On this device</span></div><p class="save-error-line" id="saveErrorLine" role="status"></p>
 <section class="app-view" id="menuView" hidden><div class="content" id="menuContent"></div></section>
 <section class="app-view" id="setupView" hidden><div class="content" id="setupContent"></div></section>
@@ -14355,7 +14338,9 @@ html[data-theme] #app.gt-app #notebookContent .gt-an-v18-accordion {
   const input=mk('input',{id:'gt-sky-input',type:'text',autocomplete:'off',placeholder:'Ask Sky anything…','aria-label':'Message Sky',maxlength:'2000'});
   const send=mk('button',{id:'gt-sky-send',type:'submit',text:'Send'});
   const form=mk('form',{id:'gt-sky-form'},input,send);
-  panel.append(handle,header,messages,form);overlay.append(panel);document.body.append(trigger,overlay);
+  panel.append(handle,header,messages,form);overlay.append(panel);
+  document.getElementById('settingsButton').before(trigger);
+  document.body.append(overlay);
 
   // Read-only, local context bridge. Nothing is sent to a server.
   // The host app can register its authoritative state getter at any time.
