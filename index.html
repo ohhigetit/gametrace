@@ -4657,6 +4657,9 @@ html[data-theme] #app.gt-app #trainingContent .up1-title svg{display:block!impor
       if(val!==undefined&&val!==null&&Number.isFinite(Number(val)))
         field(secondaryStats,label,Math.round(Number(val)));
     }
+    for(const [label,key] of [['FG%','fgPct'],['3PT%','threePct'],['2PT%','twoPct'],['FT%','ftPct']]){
+      field(secondaryStats,label,details[key]);
+    }
     append(secondary,info,secondaryStats,element('div','gtgames-note',note));
     append(extra,secondary);
     return SharedBannerV2({gameId,primary:row,details:extra});
@@ -12295,7 +12298,9 @@ function gtGamesFeaturedBannerV1(selectedGame=null, options={}){
    period:isLive&&g.settings?String(g.settings.current||'')+(g.settings.format==='halves'?'H':'Q'):null,
    stats:totals,
    details:{date:contextDate,league:g.league,gameType:g.gameType,player:g.player,
-            ft:totals.mft,foul:totals.pf,tov:totals.to},
+            ft:totals.mft,foul:totals.pf,tov:totals.to,
+            fgPct:C.pctText(totals.fgm,totals.fga),threePct:C.pctText(totals.m3,totals.a3),
+            twoPct:C.pctText(totals.m2,totals.a2),ftPct:C.pctText(totals.mft,totals.aft)},
    note:isLive?'Game in progress. Statistics shown are recorded so far.':
        'Completed game. Open Game to review recorded plays and analytics.'
  });
