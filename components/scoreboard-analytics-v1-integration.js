@@ -2,13 +2,25 @@
 (function(){
 'use strict';
 const $r=()=>document.getElementById('reportsContent'),mk=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=String(txt);return n;};
-const modes={primary:[['pts','PTS'],['reb','REB'],['ast','AST'],['stl','STL']],secondary:[['drive','DRV'],['defstop','DEF'],['to','TOV'],['pf','FLS']],shooting:[['fg','FG%'],['three','3PT%'],['ft','FT%']]};
+const modes={primary:[['pts','PTS'],['reb','REB'],['ast','AST'],['stl','STL']],secondary:[['drive','DRV'],['defstop','DEF'],['to','TOV'],['pf','FLS']],shooting:[['fg','FG%'],['two','2PT%'],['three','3PT%'],['ft','FT%']]};
 const colors=['#087d42','#3b82a4','#b47d33','#a16c9d'];
 const selection={id:null,mode:'primary',metrics:new Set(['pts'])};
 function safeInt(n){return Number.isFinite(+n)?Math.max(0,Math.round(+n)):0}
-function val(r,key){const t=r.t;if(key==='fg')return t.fga?100*t.fgm/t.fga:null;if(key==='three')return t.a3?100*t.m3/t.a3:null;if(key==='ft')return t.aft?100*t.mft/t.aft:null;return t[key]??0}
+function val(r,key){
+ const counts=shot(r,key);
+ if(!counts)return r.t[key]??0;
+ const [made,attempted]=counts;
+ return attempted?100*made/attempted:null;
+}
 function fmt(r,key){const n=val(r,key);return n===null?'—':String(Math.round(n))+(selection.mode==='shooting'?'%':'')}
-function shot(r,key){const t=r.t;return key==='fg'?[t.fgm,t.fga]:key==='three'?[t.m3,t.a3]:[t.mft,t.aft]}
+function shot({t},key){
+ switch(key){
+  case 'fg': return [t.fgm,t.fga];
+  case 'two': return [t.m2,t.a2];
+  case 'three': return [t.m3,t.a3];
+  case 'ft': return [t.mft,t.aft];
+ }
+}
 function select(id){selection.id=id;renderScoreboardReview()}
 /* Approved Performance Overview Banner V7.1: 30 / 35 / 35, native SharedBanner V2 wrapper. */
 function overview(rows){
