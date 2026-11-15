@@ -12295,7 +12295,7 @@ function gtGamesFeaturedBannerV1(selectedGame=null, options={}){
    period:isLive&&g.settings?String(g.settings.current||'')+(g.settings.format==='halves'?'H':'Q'):null,
    stats:totals,
    details:{date:contextDate,league:g.league,gameType:g.gameType,player:g.player,
-            ft:totals.ft,foul:totals.foul,tov:totals.tov},
+            ft:totals.mft,foul:totals.pf,tov:totals.to},
    note:isLive?'Game in progress. Statistics shown are recorded so far.':
        'Completed game. Open Game to review recorded plays and analytics.'
  });
