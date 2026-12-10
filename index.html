@@ -12344,6 +12344,35 @@ function gtGamesRecentActivityListV1(){
  }
  return section;
 }
+/* Game CSV downloads reuse the established exporters and download helper. */
+function gtGameCSVButton(gameId=null){
+ return button('Download CSV',()=>gtOpenGameCSV(gameId),'up1-action',{'data-game-csv':gameId||'games'});
+}
+function gtOpenGameCSV(gameId=null){
+ const selectGames=()=>db.games.filter(g=>!g.deletedAt&&(gameId?g.id===gameId:
+   !(gt467ActiveCount('home')>0)||gt467GameMatch(g,gt467State.home)));
+ const games=selectGames();
+ openDialog('Download game data',box=>{
+  box.append(el('p',{class:'view-note'},gameId?'This game only.':games.length+' game'+(games.length===1?'':'s')+' · '+(gt467ActiveCount('home')>0?'Current Games filters':'All games')+'.'),
+   el('p',{class:'view-note'},'Stats includes game and period totals, shooting, fouls, turnovers and final scores. Recorded plays includes actions, periods, timestamps and notes.'));
+  const error=el('p',{class:'setup-error',role:'alert'});
+  const exportFile=kind=>{
+   const selected=selectGames();
+   if(!selected.length){error.textContent='No games to download.';return;}
+   try{
+    const data={games:selected},content=kind==='stats'?C.statsCSV(data):C.eventsCSV(data);
+    const suffix=gameId?'_'+String(selected[0].date||'game').replace(/[^0-9-]/g,'')+'_'+String(gameId).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,50):'';
+    download(content,'GameTrace'+suffix+'_'+kind+'.csv','text/csv;charset=utf-8');
+    closeDialog();announce('CSV download started');
+   }catch(e){error.textContent='Could not download CSV. '+e.message;}
+  };
+  const stats=button('Stats CSV',()=>exportFile('stats'),'primary'),plays=button('Plays CSV',()=>exportFile('plays'),'secondary');
+  stats.disabled=plays.disabled=!games.length;
+  if(!games.length)error.textContent='No games to download. Adjust your Games filters or record a game first.';
+  box.append(error,el('div',{class:'form-actions'},stats,plays,button('Cancel',closeDialog,'cancel-choice')));
+ });
+}
+
 function gtGamesBuildUniversalV1(){
  if(ui.screen!=='home')return;
  const root=document.getElementById('homeContent');if(!root)return;
@@ -12374,11 +12403,12 @@ function gtGamesBuildUniversalV1(){
  }
  filterBtn.addEventListener('click',()=>gt467Modal('home'));
  heading.append(filterBtn);header.append(heading);
- if(!liveGame()){
+ {
   const actions=document.createElement('div');actions.className='up1-actions';actions.setAttribute('role','group');actions.setAttribute('aria-label','Games actions');
   const action=document.createElement('button');action.className='up1-action';action.type='button';action.setAttribute('aria-label','New Game');
   action.append(up1Icon('basketball'),document.createTextNode('New Game'));action.addEventListener('click',()=>gameForm());
-  actions.append(action);header.append(actions);
+  if(!liveGame())actions.append(action);
+  actions.append(gtGameCSVButton());header.append(actions);
  }
  const body=document.createElement('main');body.className='up1-content';body.dataset.component='PrimaryContent';
  body.setAttribute('aria-label','Games page content');body.append(gtGamesFeaturedBannerV1(),gtGamesRecentActivityListV1());
@@ -12436,6 +12466,7 @@ function gtGameDetailsUniversalV1(){
  edit.addEventListener('click',()=>gameForm(g.id));
  heading.append(edit);
  header.append(heading);
+ header.append(el('div',{class:'up1-actions',role:'group','aria-label':'Game actions'},gtGameCSVButton(g.id)));
  const body=node('main','up1-content');
  body.dataset.component='PrimaryContent';
  body.setAttribute('aria-label','Game Details page content');
